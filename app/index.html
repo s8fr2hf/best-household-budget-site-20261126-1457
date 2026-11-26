@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alvarez Household Budget — November 2026</title>
+<meta name="description" content="A household budget site for the Alvarez family: track income and spending, set budgets by category, watch the running balance and the savings goal.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">$</span>
+      <div>
+        <h1 id="household-name">The Alvarez household</h1>
+        <p id="household-members">Marta, Diego, Sofia &amp; Leo</p>
+      </div>
+    </div>
+    <p class="header-month">Budget for <strong id="current-month">November 2026</strong></p>
+  </div>
+  <nav class="site-nav" aria-label="Sections">
+    <a class="nav-link" href="#/dashboard">Dashboard</a>
+    <a class="nav-link" href="#/transactions">Transactions</a>
+    <a class="nav-link" href="#/budgets">Budgets</a>
+    <a class="nav-link" href="#/insights">Insights</a>
+  </nav>
+</header>
+<main id="page" class="page"></main>
+<footer class="site-footer">
+  <p id="footer-note">Demo data: a fictional household. Nothing here is real bank data. Your changes are saved in this browser only.</p>
+  <button type="button" class="btn ghost" id="reset-demo">Reset demo data</button>
+</footer>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
