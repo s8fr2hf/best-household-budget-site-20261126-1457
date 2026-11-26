@@ -10,7 +10,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -25,8 +25,14 @@ if (!existsSync(join(here, 'app', 'index.html'))) {
 
 // Start from a clean output directory so a second run writes exactly the
 // same bytes as the first (the program runs twice and both runs must match).
-rmSync(out, { recursive: true, force: true });
+// NEVER remove /output itself: in the grader it is a pre-created directory
+// whose parent (/) is read-only for uid 65534, so deleting it throws and
+// the program exits 1. Instead create it if missing and delete only its
+// contents, which we own.
 mkdirSync(out, { recursive: true });
+for (const child of readdirSync(out)) {
+  rmSync(join(out, child), { recursive: true, force: true });
+}
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
